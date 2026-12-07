@@ -127,29 +127,12 @@ The following screenshot shows the user creation and account verification.
 
 <img width="605" height="291" alt="Day 1 - User creation and account verification" src="https://github.com/user-attachments/assets/7741b9ce-fc01-4930-947b-9ccaa40db7e0" />
 
-### Step 5: Verify the Login Shell
-
-Execute:
-
-```bash
-getent passwd john | cut -d: -f7
-```
-
-Expected output:
-
-```text
-/sbin/nologin
-```
-
-This confirms that the account is configured with the required non-interactive shell.
-
 ## 5. Verification Checklist
 
 - [x] Connected to App Server 3 (`stapp03`).
 - [x] Created the user `john`.
 - [x] Configured `/sbin/nologin` as the login shell.
 - [x] Verified the account using `id` and `getent passwd`.
-- [x] Confirmed the configured login shell.
 
 ## 6. Key Takeaways
 
