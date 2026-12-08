@@ -145,6 +145,56 @@ Repeat this configuration change on:
 - `stapp02`
 - `stapp03`
 
+### Alternative Method: Using `sed` to Modify the SSH Configuration
+
+Instead of manually editing `/etc/ssh/sshd_config` using `vi` or `vim`, administrators can use `sed` to modify the configuration directly from the command line.
+
+This approach is particularly useful when applying the same configuration change across multiple servers or automating administrative tasks.
+
+**Step 1: Back up the SSH configuration file**
+
+```bash
+sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
+```
+
+This creates a backup of the original configuration before making changes.
+
+**Step 2: Update the `PermitRootLogin` directive**
+
+```bash
+sudo sed -i 's/^PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config
+```
+
+Command explanation:
+
+- `sed` – Stream editor used to modify text.
+- `-i` – Applies changes directly to the file.
+- `s/old/new/` – Replaces matching text with the specified value.
+- `PermitRootLogin no` – Sets the directive to disable direct root SSH login.
+
+*Note: This command assumes an active `PermitRootLogin` directive already exists in the file. If the directive is absent or commented out, it needs to be handled separately.*
+
+**Step 3: Validate and apply the configuration**
+
+```bash
+sudo sshd -t
+sudo systemctl reload sshd
+```
+
+**Step 4: Verify the effective configuration**
+
+```bash
+sudo sshd -T | grep -i permitrootlogin
+```
+
+Expected output:
+
+```text
+permitrootlogin no
+```
+
+**Note:** This is an alternative method for reference. The primary implementation in this lab used the `vi` editor.
+
 ### Step 4: Validate the SSH Configuration
 
 After editing the configuration file, validate it on each server.
