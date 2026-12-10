@@ -199,17 +199,24 @@ This confirmed that the scheduled job was configured successfully for the root u
 
 ## Key Takeaways
 
-- Learned how to install the `cronie` package using DNF.
-- Understood the purpose of the `crond` service.
-- Learned how to enable and start Linux services using `systemctl`.
-- Understood the five-field cron scheduling format.
-- Practiced creating and verifying scheduled tasks for the root user.
-- Learned how to use `crontab -e` and `crontab -l` to manage scheduled jobs.
+- Cron is a time-based job scheduler used to automate recurring tasks in Linux.
+- The `cronie` package provides the cron daemon and utilities for managing scheduled jobs.
+- The `crond` service must be running for scheduled cron jobs to execute.
+- `systemctl enable --now` enables a service to start automatically at boot and starts it immediately.
+- Cron expressions use five fields to define the execution schedule: minute, hour, day of month, month, and day of week.
+- `crontab -e` is used to create or modify scheduled jobs, while `crontab -l` displays existing cron entries.
+- Using `sudo crontab` allows scheduled jobs to be configured and managed for the root user.
 
 ## Conclusion
 
 Successfully installed and configured the cron service on all three Nautilus application servers.
 
-The `crond` service was enabled and running on each server, and the required root cron job was added and verified using `sudo crontab -l`.
+The `crond` service was enabled and running on each server, and the required cron job was configured for the root user to execute every five minutes.
 
-The scheduled task is configured to execute every five minutes and write `hello` to `/tmp/cron_text`.
+This task provided practical experience with Linux package management, service administration, and cron job scheduling.
+
+---
+
+**Challenge:** Day 6 – Create a Cron Job
+
+**Platform:** KodeKloud – 100 Days of DevOps
