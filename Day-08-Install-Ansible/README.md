@@ -14,7 +14,7 @@ The requirements are:
 - Use `pip3` only for the installation.
 - Ensure that the Ansible executable is available globally on the system.
 
-<img width="597" height="267" alt="01-task-requirements" src="https://github.com/user-attachments/assets/a648a1b7-0a5d-464a-bb69-6a4de645ffab" />
+![Task Requirements](screenshots/01-task-requirements.png)
 
 ## Server Details
 
@@ -80,7 +80,7 @@ This command checks whether Ansible is already installed and accessible through 
 
 Since Python and pip were already installed, no additional prerequisite installation was required.
 
-<img width="598" height="424" alt="02-initial-environment-check" src="https://github.com/user-attachments/assets/2d527be7-bb29-452d-a48d-aa212b7484d9" />
+![Initial Environment Check](screenshots/02-initial-environment-check.png)
 
 ### Step 2 – Install Ansible Using pip3
 
@@ -118,7 +118,7 @@ During installation, pip automatically downloaded and installed Ansible and its 
 
 The installation completed successfully without any installation errors.
 
-<img width="1390" height="824" alt="03-ansible-installation" src="https://github.com/user-attachments/assets/db954d20-bc1b-4de6-84b6-fbfe4e8967f1" />
+![Ansible Installation](screenshots/03-ansible-installation.png)
 
 **Note:** pip displayed a warning about running as the root user. A system-wide installation was performed to satisfy the specific requirements of this lab. In production environments, isolated Python environments or other supported installation methods are generally preferred to avoid conflicts with system-managed Python packages.
 
@@ -186,7 +186,7 @@ Therefore, the displayed Ansible Core version of `2.11.12` does not indicate an 
 
 The `config file = None` output indicates that no Ansible configuration file was detected. Creating a custom configuration file was not required for this task.
 
-<img width="1007" height="424" alt="04-ansible-version-verification" src="https://github.com/user-attachments/assets/afcb896c-10bd-4779-8e33-c80bbfdc7166" />
+![Ansible Version Verification](screenshots/04-ansible-version-verification.png)
 
 ### Step 5 – Verify Global Availability of Ansible
 
@@ -232,7 +232,7 @@ The system-wide package location, executable permissions, and successful command
 
 No additional permission or PATH configuration changes were required.
 
-<img width="582" height="101" alt="05-ansible-global-availability" src="https://github.com/user-attachments/assets/b5a20d77-a7a0-427e-899a-95f8ae9ccfa3" />
+![Ansible Global Availability](screenshots/05-ansible-global-availability.png)
 
 ## Final Verification Checklist
 
